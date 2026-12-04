@@ -82,8 +82,7 @@ The recorded combined MD5 of the Agent-Gate and VLM-Gate runners is `e88cf8e0755
 
 The preserved visual run manifest identifies source commit `6137debaf3006fefc3b4804c5824dd812e146dea` **with local changes** in five execution files. Those changes are now in the repository. Four files are byte-identical to the preserved files and match the SHA-256 values in `environment.json`: `src/agent_gate/inference/run_agent.py`, `src/vlm_gate/inference/run_openai.py`, `src/llm_gate/inference/run_openai.py`, and `src/llm/inference/run_openai.py`. `src/llm_gate_flat/runner.py` combines the preserved sampling options with the later GPT-6 latency and cost logging, so its hash differs; models without an entry in `pricing.json` are logged with a null cost.
 
-This repository contains the code used to produce all experimental results
-reported in the manuscript. The five execution-file changes that were local at
+This repository contains the code for the LLM-based methods (LLM-Gate, VLM-Gate, Agent-Gate, LLM-C2S, and the flat-versus-cascade comparison), the deterministic rule controls, the evaluation and robustness analyses, and the Lyoplate harmonization pipeline. The trained baselines (UNITO and cyMAE) were run from their original implementations and are not included. Harmonized data for the other seven cohorts are distributed through the Dataverse deposit rather than rebuilt from this repository. The five execution-file changes that were local at
 the time of the revised Qwen visual runs are now committed here. The historical
 file hashes identify the exact files preserved from those runs; the later
 latency and cost logging in `src/llm_gate_flat/runner.py` explains why its
