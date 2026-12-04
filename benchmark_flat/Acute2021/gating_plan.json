@@ -1,0 +1,698 @@
+{
+  "dataset": "MDIPA_CyTOF",
+  "steps": [
+    {
+      "step": 1,
+      "parent": "ALL",
+      "x_marker": "Time",
+      "y_marker": "140Ce_Bead",
+      "annotation column name": "Step01_Time|140Ce_Bead",
+      "annotation categories": [
+        "Cleanup1",
+        "Bead"
+      ]
+    },
+    {
+      "step": 2,
+      "parent": "Step01_Time|140Ce_Bead == Cleanup1",
+      "x_marker": "Time",
+      "y_marker": "Residual",
+      "annotation column name": "Step02_Time|Residual",
+      "annotation categories": [
+        "Cleanup2"
+      ]
+    },
+    {
+      "step": 3,
+      "parent": "Step02_Time|Residual == Cleanup2",
+      "x_marker": "Time",
+      "y_marker": "Center",
+      "annotation column name": "Step03_Time|Center",
+      "annotation categories": [
+        "Cleanup3"
+      ]
+    },
+    {
+      "step": 4,
+      "parent": "Step03_Time|Center == Cleanup3",
+      "x_marker": "Time",
+      "y_marker": "Offset",
+      "annotation column name": "Step04_Time|Offset",
+      "annotation categories": [
+        "Cleanup4"
+      ]
+    },
+    {
+      "step": 5,
+      "parent": "Step04_Time|Offset == Cleanup4",
+      "x_marker": "Time",
+      "y_marker": "Width",
+      "annotation column name": "Step05_Time|Width",
+      "annotation categories": [
+        "Cleanup5"
+      ]
+    },
+    {
+      "step": 6,
+      "parent": "Step05_Time|Width == Cleanup5",
+      "x_marker": "Time",
+      "y_marker": "103Rh_Live_Dead",
+      "annotation column name": "Step06_Time|103Rh_Live_Dead",
+      "annotation categories": [
+        "Cleanup6"
+      ]
+    },
+    {
+      "step": 7,
+      "parent": "Step06_Time|103Rh_Live_Dead == Cleanup6",
+      "x_marker": "191Ir_DNA1",
+      "y_marker": "Event_length",
+      "annotation column name": "Step07_191Ir_DNA1|Event_length",
+      "annotation categories": [
+        "Ir"
+      ]
+    },
+    {
+      "step": 8,
+      "parent": "Step07_191Ir_DNA1|Event_length == Ir",
+      "x_marker": "193Ir_DNA2",
+      "y_marker": "89Y_CD45",
+      "annotation column name": "Step08_193Ir_DNA2|89Y_CD45",
+      "annotation categories": [
+        "CD45"
+      ]
+    },
+    {
+      "step": 9,
+      "parent": "Step08_193Ir_DNA2|89Y_CD45 == CD45",
+      "x_marker": "172Yb_CD66b",
+      "y_marker": "89Y_CD45",
+      "annotation column name": "Step09_172Yb_CD66b|89Y_CD45",
+      "annotation categories": [
+        "Mononuclear",
+        "Granulocyte",
+        "CD66bnegCD45lo",
+        "CD45hiCD66bpos"
+      ]
+    },
+    {
+      "step": 10,
+      "parent": "Step09_172Yb_CD66b|89Y_CD45 == Mononuclear",
+      "x_marker": "168Er_CD14",
+      "y_marker": "163Dy_CD56_NCAM",
+      "annotation column name": "Step10_168Er_CD14|163Dy_CD56_NCAM",
+      "annotation categories": [
+        "CD14negCD56neg"
+      ]
+    },
+    {
+      "step": 11,
+      "parent": "Step10_168Er_CD14|163Dy_CD56_NCAM == CD14negCD56neg",
+      "x_marker": "143Nd_CD123_IL-3R",
+      "y_marker": "170Er_CD3",
+      "annotation column name": "Step11_143Nd_CD123_IL-3R|170Er_CD3",
+      "annotation categories": [
+        "CD123negCD3neg"
+      ]
+    },
+    {
+      "step": 12,
+      "parent": "Step11_143Nd_CD123_IL-3R|170Er_CD3 == CD123negCD3neg",
+      "x_marker": "144Nd_CD19",
+      "y_marker": "171Yb_CD20",
+      "annotation column name": "Step12_144Nd_CD19|171Yb_CD20",
+      "annotation categories": [
+        "CD20neg",
+        "TotalCD19B"
+      ]
+    },
+    {
+      "step": 13,
+      "parent": "Step12_144Nd_CD19|171Yb_CD20 == TotalCD19B",
+      "x_marker": "174Yb_IgD",
+      "y_marker": "154Sm_CD27",
+      "annotation column name": "Step13_174Yb_IgD|154Sm_CD27",
+      "annotation categories": [
+        "IgDnegMemB",
+        "IgDposMemB",
+        "NaiveB"
+      ]
+    },
+    {
+      "step": 14,
+      "parent": "Step12_144Nd_CD19|171Yb_CD20 == CD20neg",
+      "x_marker": "154Sm_CD27",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step14_154Sm_CD27|161Dy_CD38",
+      "annotation categories": [
+        "Plasmablast"
+      ]
+    },
+    {
+      "step": 15,
+      "parent": "Step09_172Yb_CD66b|89Y_CD45 == Mononuclear",
+      "x_marker": "144Nd_CD19",
+      "y_marker": "170Er_CD3",
+      "annotation column name": "Step15_144Nd_CD19|170Er_CD3",
+      "annotation categories": [
+        "NonTNonB"
+      ]
+    },
+    {
+      "step": 16,
+      "parent": "Step15_144Nd_CD19|170Er_CD3 == NonTNonB",
+      "x_marker": "163Dy_CD56_NCAM",
+      "y_marker": "171Yb_CD20",
+      "annotation column name": "Step16_163Dy_CD56_NCAM|171Yb_CD20",
+      "annotation categories": [
+        "NonBNonNK"
+      ]
+    },
+    {
+      "step": 17,
+      "parent": "Step16_163Dy_CD56_NCAM|171Yb_CD20 == NonBNonNK",
+      "x_marker": "147Sm_CD11c",
+      "y_marker": "168Er_CD14",
+      "annotation column name": "Step17_147Sm_CD11c|168Er_CD14",
+      "annotation categories": [
+        "TotalMonocyte"
+      ]
+    },
+    {
+      "step": 18,
+      "parent": "Step17_147Sm_CD11c|168Er_CD14 == TotalMonocyte",
+      "x_marker": "161Dy_CD38",
+      "y_marker": "168Er_CD14",
+      "annotation column name": "Step18_161Dy_CD38|168Er_CD14",
+      "annotation categories": [
+        "ClassicalMono",
+        "TransitionalMono",
+        "NonclassicalMono"
+      ]
+    },
+    {
+      "step": 19,
+      "parent": "Step16_163Dy_CD56_NCAM|171Yb_CD20 == NonBNonNK",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "143Nd_CD123_IL-3R",
+      "annotation column name": "Step19_173Yb_HLA-DR|143Nd_CD123_IL-3R",
+      "annotation categories": [
+        "Basophil",
+        "HLADRloCD123lo"
+      ]
+    },
+    {
+      "step": 20,
+      "parent": "Step19_173Yb_HLA-DR|143Nd_CD123_IL-3R == HLADRloCD123lo",
+      "x_marker": "151Eu_CD161",
+      "y_marker": "176Yb_CD127_IL-7Ra",
+      "annotation column name": "Step20_151Eu_CD161|176Yb_CD127_IL-7Ra",
+      "annotation categories": [
+        "ILC"
+      ]
+    },
+    {
+      "step": 21,
+      "parent": "Step15_144Nd_CD19|170Er_CD3 == NonTNonB",
+      "x_marker": "168Er_CD14",
+      "y_marker": "170Er_CD3",
+      "annotation column name": "Step21_168Er_CD14|170Er_CD3",
+      "annotation categories": [
+        "NonTNonBCD14neg"
+      ]
+    },
+    {
+      "step": 22,
+      "parent": "Step21_168Er_CD14|170Er_CD3 == NonTNonBCD14neg",
+      "x_marker": "163Dy_CD56_NCAM",
+      "y_marker": "173Yb_HLA-DR",
+      "annotation column name": "Step22_163Dy_CD56_NCAM|173Yb_HLA-DR",
+      "annotation categories": [
+        "TotalDC",
+        "TotalNK"
+      ]
+    },
+    {
+      "step": 23,
+      "parent": "Step22_163Dy_CD56_NCAM|173Yb_HLA-DR == TotalNK",
+      "x_marker": "155Gd_CD57",
+      "y_marker": "163Dy_CD56_NCAM",
+      "annotation column name": "Step23_155Gd_CD57|163Dy_CD56_NCAM",
+      "annotation categories": [
+        "EarlyNK",
+        "LateNK"
+      ]
+    },
+    {
+      "step": 24,
+      "parent": "Step22_163Dy_CD56_NCAM|173Yb_HLA-DR == TotalDC",
+      "x_marker": "147Sm_CD11c",
+      "y_marker": "143Nd_CD123_IL-3R",
+      "annotation column name": "Step24_147Sm_CD11c|143Nd_CD123_IL-3R",
+      "annotation categories": [
+        "pDC",
+        "cDC"
+      ]
+    },
+    {
+      "step": 25,
+      "parent": "Step24_147Sm_CD11c|143Nd_CD123_IL-3R == cDC",
+      "x_marker": "161Dy_CD38",
+      "y_marker": "143Nd_CD123_IL-3R",
+      "annotation column name": "Step25_161Dy_CD38|143Nd_CD123_IL-3R",
+      "annotation categories": [
+        "mDC"
+      ]
+    },
+    {
+      "step": 26,
+      "parent": "Step09_172Yb_CD66b|89Y_CD45 == Mononuclear",
+      "x_marker": "168Er_CD14",
+      "y_marker": "147Sm_CD11c",
+      "annotation column name": "Step26_168Er_CD14|147Sm_CD11c",
+      "annotation categories": [
+        "CD11cnegCD14neg"
+      ]
+    },
+    {
+      "step": 27,
+      "parent": "Step26_168Er_CD14|147Sm_CD11c == CD11cnegCD14neg",
+      "x_marker": "144Nd_CD19",
+      "y_marker": "170Er_CD3",
+      "annotation column name": "Step27_144Nd_CD19|170Er_CD3",
+      "annotation categories": [
+        "CD3T"
+      ]
+    },
+    {
+      "step": 28,
+      "parent": "Step27_144Nd_CD19|170Er_CD3 == CD3T",
+      "x_marker": "164Dy_TCRgd",
+      "y_marker": "170Er_CD3",
+      "annotation column name": "Step28_164Dy_TCRgd|170Er_CD3",
+      "annotation categories": [
+        "abT",
+        "gdT"
+      ]
+    },
+    {
+      "step": 29,
+      "parent": "Step28_164Dy_TCRgd|170Er_CD3 == abT",
+      "x_marker": "145Nd_CD4",
+      "y_marker": "146Nd_CD8a",
+      "annotation column name": "Step29_145Nd_CD4|146Nd_CD8a",
+      "annotation categories": [
+        "CD8",
+        "DPT",
+        "DNT",
+        "CD4"
+      ]
+    },
+    {
+      "step": 30,
+      "parent": "Step29_145Nd_CD4|146Nd_CD8a == CD8",
+      "x_marker": "150Nd_CD45RA",
+      "y_marker": "154Sm_CD27",
+      "annotation column name": "Step30_150Nd_CD45RA|154Sm_CD27",
+      "annotation categories": [
+        "CD8/CD45RAnegCD27pos",
+        "CD8/CD45RAnegCD27neg",
+        "CD8Naive",
+        "CD8TEMRA"
+      ]
+    },
+    {
+      "step": 31,
+      "parent": "Step30_150Nd_CD45RA|154Sm_CD27 == CD8Naive",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step31_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD8Naive/activated",
+        "CD8Naive/CD38pos",
+        "CD8Naive/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 32,
+      "parent": "Step30_150Nd_CD45RA|154Sm_CD27 == CD8/CD45RAnegCD27pos",
+      "x_marker": "167Er_CD197_CCR7",
+      "y_marker": "146Nd_CD8a",
+      "annotation column name": "Step32_167Er_CD197_CCR7|146Nd_CD8a",
+      "annotation categories": [
+        "CD8TEM1",
+        "CD8TCM"
+      ]
+    },
+    {
+      "step": 33,
+      "parent": "Step32_167Er_CD197_CCR7|146Nd_CD8a == CD8TEM1",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step33_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD8TEM1/activated",
+        "CD8TEM1/CD38pos",
+        "CD8TEM1/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 34,
+      "parent": "Step32_167Er_CD197_CCR7|146Nd_CD8a == CD8TCM",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step34_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD8TCM/activated",
+        "CD8TCM/CD38pos",
+        "CD8TCM/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 35,
+      "parent": "Step30_150Nd_CD45RA|154Sm_CD27 == CD8/CD45RAnegCD27neg",
+      "x_marker": "167Er_CD197_CCR7",
+      "y_marker": "146Nd_CD8a",
+      "annotation column name": "Step35_167Er_CD197_CCR7|146Nd_CD8a",
+      "annotation categories": [
+        "CD8TEM2",
+        "CD8TEM3"
+      ]
+    },
+    {
+      "step": 36,
+      "parent": "Step35_167Er_CD197_CCR7|146Nd_CD8a == CD8TEM3",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step36_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD8TEM3/activated",
+        "CD8TEM3/CD38pos",
+        "CD8TEM3/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 37,
+      "parent": "Step35_167Er_CD197_CCR7|146Nd_CD8a == CD8TEM2",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step37_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD8TEM2/activated",
+        "CD8TEM2/CD38pos",
+        "CD8TEM2/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 38,
+      "parent": "Step30_150Nd_CD45RA|154Sm_CD27 == CD8TEMRA",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step38_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD8TEMRA/activated",
+        "CD8TEMRA/CD38pos",
+        "CD8TEMRA/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 39,
+      "parent": "Step29_145Nd_CD4|146Nd_CD8a == CD8 & Step30_150Nd_CD45RA|154Sm_CD27 != CD8Naive",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step39_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "nnCD8/activated",
+        "nnCD8/CD38pos",
+        "nnCD8/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 40,
+      "parent": "Step29_145Nd_CD4|146Nd_CD8a == CD4",
+      "x_marker": "150Nd_CD45RA",
+      "y_marker": "154Sm_CD27",
+      "annotation column name": "Step40_150Nd_CD45RA|154Sm_CD27",
+      "annotation categories": [
+        "CD4/CD45RAnegCD27pos",
+        "CD4/CD45RAnegCD27neg",
+        "CD4Naive",
+        "CD4TEMRA"
+      ]
+    },
+    {
+      "step": 41,
+      "parent": "Step40_150Nd_CD45RA|154Sm_CD27 == CD4Naive",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step41_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD4Naive/activated",
+        "CD4Naive/CD38pos",
+        "CD4Naive/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 42,
+      "parent": "Step40_150Nd_CD45RA|154Sm_CD27 == CD4/CD45RAnegCD27pos",
+      "x_marker": "167Er_CD197_CCR7",
+      "y_marker": "145Nd_CD4",
+      "annotation column name": "Step42_167Er_CD197_CCR7|145Nd_CD4",
+      "annotation categories": [
+        "CD4TEM1",
+        "CD4TCM"
+      ]
+    },
+    {
+      "step": 43,
+      "parent": "Step42_167Er_CD197_CCR7|145Nd_CD4 == CD4TEM1",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step43_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD4TEM1/activated",
+        "CD4TEM1/CD38pos",
+        "CD4TEM1/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 44,
+      "parent": "Step42_167Er_CD197_CCR7|145Nd_CD4 == CD4TCM",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step44_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD4TCM/activated",
+        "CD4TCM/CD38pos",
+        "CD4TCM/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 45,
+      "parent": "Step40_150Nd_CD45RA|154Sm_CD27 == CD4/CD45RAnegCD27neg",
+      "x_marker": "167Er_CD197_CCR7",
+      "y_marker": "145Nd_CD4",
+      "annotation column name": "Step45_167Er_CD197_CCR7|145Nd_CD4",
+      "annotation categories": [
+        "CD4TEM3",
+        "CD4TEM2"
+      ]
+    },
+    {
+      "step": 46,
+      "parent": "Step45_167Er_CD197_CCR7|145Nd_CD4 == CD4TEM2",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step46_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD4TEM2/activated",
+        "CD4TEM2/CD38pos",
+        "CD4TEM2/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 47,
+      "parent": "Step45_167Er_CD197_CCR7|145Nd_CD4 == CD4TEM3",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step47_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD4TEM3/activated",
+        "CD4TEM3/CD38pos",
+        "CD4TEM3/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 48,
+      "parent": "Step40_150Nd_CD45RA|154Sm_CD27 == CD4TEMRA",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step48_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "CD4TEMRA/activated",
+        "CD4TEMRA/CD38pos",
+        "CD4TEMRA/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 49,
+      "parent": "Step29_145Nd_CD4|146Nd_CD8a == CD4 & Step40_150Nd_CD45RA|154Sm_CD27 != CD4Naive",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step49_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "nnCD4/activated",
+        "nnCD4/CD38pos",
+        "nnCD4/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 50,
+      "parent": "Step29_145Nd_CD4|146Nd_CD8a == CD4 & Step40_150Nd_CD45RA|154Sm_CD27 != CD4Naive",
+      "x_marker": "158Gd_CD185_CXCR5",
+      "y_marker": "145Nd_CD4",
+      "annotation column name": "Step50_158Gd_CD185_CXCR5|145Nd_CD4",
+      "annotation categories": [
+        "nnCD4CXCR5neg",
+        "nnCD4CXCR5pos"
+      ]
+    },
+    {
+      "step": 51,
+      "parent": "Step50_158Gd_CD185_CXCR5|145Nd_CD4 == nnCD4CXCR5pos",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step51_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "nnCD4CXCR5pos/activated",
+        "nnCD4CXCR5pos/CD38pos",
+        "nnCD4CXCR5pos/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 52,
+      "parent": "Step29_145Nd_CD4|146Nd_CD8a == CD4 & Step40_150Nd_CD45RA|154Sm_CD27 != CD4Naive",
+      "x_marker": "153Eu_CD25_IL-2Ra",
+      "y_marker": "176Yb_CD127_IL-7Ra",
+      "annotation column name": "Step52_153Eu_CD25_IL-2Ra|176Yb_CD127_IL-7Ra",
+      "annotation categories": [
+        "Treg"
+      ]
+    },
+    {
+      "step": 53,
+      "parent": "Step52_153Eu_CD25_IL-2Ra|176Yb_CD127_IL-7Ra == Treg",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step53_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "Treg/activated",
+        "Treg/CD38pos",
+        "Treg/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 54,
+      "parent": "Step50_158Gd_CD185_CXCR5|145Nd_CD4 == nnCD4CXCR5neg",
+      "x_marker": "141Pr_CD196_CCR6",
+      "y_marker": "156Gd_CD183_CXCR3",
+      "annotation column name": "Step54_141Pr_CD196_CCR6|156Gd_CD183_CXCR3",
+      "annotation categories": [
+        "Th1",
+        "Th17",
+        "NonTh1NonTh17"
+      ]
+    },
+    {
+      "step": 55,
+      "parent": "Step54_141Pr_CD196_CCR6|156Gd_CD183_CXCR3 == Th1",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step55_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "Th1/activated",
+        "Th1/CD38pos",
+        "Th1/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 56,
+      "parent": "Step54_141Pr_CD196_CCR6|156Gd_CD183_CXCR3 == Th17",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step56_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "Th17/activated",
+        "Th17/CD38pos",
+        "Th17/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 57,
+      "parent": "Step54_141Pr_CD196_CCR6|156Gd_CD183_CXCR3 == NonTh1NonTh17",
+      "x_marker": "152Sm_CD194_CCR4",
+      "y_marker": "156Gd_CD183_CXCR3",
+      "annotation column name": "Step57_152Sm_CD194_CCR4|156Gd_CD183_CXCR3",
+      "annotation categories": [
+        "Th2"
+      ]
+    },
+    {
+      "step": 58,
+      "parent": "Step57_152Sm_CD194_CCR4|156Gd_CD183_CXCR3 == Th2",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step58_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "Th2/activated",
+        "Th2/CD38pos",
+        "Th2/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 59,
+      "parent": "Step29_145Nd_CD4|146Nd_CD8a == DNT",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step59_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "DNT/activated",
+        "DNT/CD38pos",
+        "DNT/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 60,
+      "parent": "Step29_145Nd_CD4|146Nd_CD8a == DPT",
+      "x_marker": "173Yb_HLA-DR",
+      "y_marker": "161Dy_CD38",
+      "annotation column name": "Step60_173Yb_HLA-DR|161Dy_CD38",
+      "annotation categories": [
+        "DPT/activated",
+        "DPT/CD38pos",
+        "DPT/activated+CD38pos"
+      ]
+    },
+    {
+      "step": 61,
+      "parent": "Step28_164Dy_TCRgd|170Er_CD3 == abT",
+      "x_marker": "145Nd_CD4",
+      "y_marker": "151Eu_CD161",
+      "annotation column name": "Step61_145Nd_CD4|151Eu_CD161",
+      "annotation categories": [
+        "MAITNKT"
+      ]
+    },
+    {
+      "step": 62,
+      "parent": "Step09_172Yb_CD66b|89Y_CD45 == Granulocyte",
+      "x_marker": "148Nd_CD16",
+      "y_marker": "166Er_CD294",
+      "annotation column name": "Step62_148Nd_CD16|166Er_CD294",
+      "annotation categories": [
+        "Neutrophil",
+        "Eosinophil"
+      ]
+    }
+  ]
+}

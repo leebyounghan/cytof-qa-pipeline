@@ -1,0 +1,62 @@
+{
+  "dataset": "Lyoplate_Bcell",
+  "instrument": "BD LSR II",
+  "notes": "Lyoplate B-cell panel from a multi-site standardization study. The parent of Step 1 is already pre-gated 'Live singlet lymphocytes' — Steps that would normally perform scatter-based lymphocyte gating, singlet discrimination, and viability-based dead-cell exclusion have been applied upstream (via the original Lyoplate gating hierarchy) and are omitted from this plan. `x_marker` / `y_marker` fields use protein marker names directly (no fluorophore channel translation needed, because the parquet column names are already marker-based — see `parquet/meta.json`).",
+  "steps": [
+    {
+      "step": 1,
+      "parent": "ALL",
+      "x_marker": "CD3",
+      "y_marker": "CD19",
+      "annotation column name": "Step01_CD3|CD19",
+      "annotation categories": [
+        "CD19pos",
+        "CD3pos"
+      ]
+    },
+    {
+      "step": 2,
+      "parent": "Step01_CD3|CD19 == CD19pos",
+      "x_marker": "CD3",
+      "y_marker": "CD20",
+      "annotation column name": "Step02_CD3|CD20",
+      "annotation categories": [
+        "CD19_CD20pos",
+        "CD19_CD20neg"
+      ]
+    },
+    {
+      "step": 3,
+      "parent": "Step02_CD3|CD20 == CD19_CD20pos",
+      "x_marker": "IgD",
+      "y_marker": "CD27",
+      "annotation column name": "Step03_IgD|CD27",
+      "annotation categories": [
+        "Naive",
+        "Memory_IgDpos",
+        "Memory_IgDneg",
+        "IgDneg_CD27neg"
+      ]
+    },
+    {
+      "step": 4,
+      "parent": "Step02_CD3|CD20 == CD19_CD20pos",
+      "x_marker": "CD38",
+      "y_marker": "CD24",
+      "annotation column name": "Step04_CD38|CD24",
+      "annotation categories": [
+        "Transitional"
+      ]
+    },
+    {
+      "step": 5,
+      "parent": "Step02_CD3|CD20 == CD19_CD20neg",
+      "x_marker": "CD38",
+      "y_marker": "CD27",
+      "annotation column name": "Step05_CD38|CD27",
+      "annotation categories": [
+        "Plasmablasts"
+      ]
+    }
+  ]
+}

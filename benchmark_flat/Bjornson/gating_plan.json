@@ -1,0 +1,94 @@
+{
+  "dataset": "Bjornson_CrossSpeciesAtlas",
+  "panel_source": "R15W11_W070515101208_Hu_M_Basal.fcs (PnS channel descriptors)",
+  "workflow_source": "OMIQ workflow 7252349228215 'Nolan lab gating _ AG'",
+  "gate_count_source": "14 OMIQ filterContainers → 8 logical steps (co-plot gates merged)",
+  "steps": [
+    {
+      "step": 1,
+      "parent": "ALL",
+      "x_marker": "DNA1",
+      "y_marker": "Event_length",
+      "annotation column name": "Step01_DNA1|Event_length",
+      "annotation categories": [
+        "Ir"
+      ]
+    },
+    {
+      "step": 2,
+      "parent": "Step01_DNA1|Event_length == Ir",
+      "x_marker": "DNA2",
+      "y_marker": "CD45_In115Di",
+      "annotation column name": "Step02_DNA2|CD45_In115Di",
+      "annotation categories": [
+        "CD45"
+      ]
+    },
+    {
+      "step": 3,
+      "parent": "Step02_DNA2|CD45_In115Di == CD45",
+      "x_marker": "CD66_Gd158Di",
+      "y_marker": "CD45_In115Di",
+      "annotation column name": "Step03_CD66_Gd158Di|CD45_In115Di",
+      "annotation categories": [
+        "Granulocyte",
+        "CD45hiCD66lo"
+      ]
+    },
+    {
+      "step": 4,
+      "parent": "Step03_CD66_Gd158Di|CD45_In115Di == CD45hiCD66lo",
+      "x_marker": "CD3_Gd157Di",
+      "y_marker": "CD19_Yb173Di",
+      "annotation column name": "Step04_CD3_Gd157Di|CD19_Yb173Di",
+      "annotation categories": [
+        "Bcells",
+        "Tcells",
+        "CD3negCD19neg"
+      ]
+    },
+    {
+      "step": 5,
+      "parent": "Step04_CD3_Gd157Di|CD19_Yb173Di == Tcells",
+      "x_marker": "CD4_Gd156Di",
+      "y_marker": "CD8_Gd155Di",
+      "annotation column name": "Step05_CD4_Gd156Di|CD8_Gd155Di",
+      "annotation categories": [
+        "CD4Tcells",
+        "CD8Tcells"
+      ]
+    },
+    {
+      "step": 6,
+      "parent": "Step04_CD3_Gd157Di|CD19_Yb173Di == CD3negCD19neg",
+      "x_marker": "CD7_Pr141Di",
+      "y_marker": "HLA-DR_Yb176Di",
+      "annotation column name": "Step06_CD7_Pr141Di|HLA-DR_Yb176Di",
+      "annotation categories": [
+        "NKcells",
+        "HLA-DRposCD7neg"
+      ]
+    },
+    {
+      "step": 7,
+      "parent": "Step06_CD7_Pr141Di|HLA-DR_Yb176Di == HLA-DRposCD7neg",
+      "x_marker": "CD16_Tb159Di",
+      "y_marker": "CD11b_Eu153Di",
+      "annotation column name": "Step07_CD16_Tb159Di|CD11b_Eu153Di",
+      "annotation categories": [
+        "Monocytes",
+        "CD11bnegCD16neg"
+      ]
+    },
+    {
+      "step": 8,
+      "parent": "Step07_CD16_Tb159Di|CD11b_Eu153Di == CD11bnegCD16neg",
+      "x_marker": "CD11c_Nd143Di",
+      "y_marker": "CD123_Nd148Di",
+      "annotation column name": "Step08_CD11c_Nd143Di|CD123_Nd148Di",
+      "annotation categories": [
+        "DCs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "dataset": "covid19_panel8_myeloid",
+  "panel": "Panel 8 (Myeloid)",
+  "instrument": "BD LSRFortessa X20",
+  "notes": "Fluorescence flow cytometry (not mass cytometry) whole-blood myeloid panel from a COVID-19 cohort. Steps 1–5 are acquisition / scatter / live cleanup; Step 6 splits PMN from mononuclear; Steps 7–24 walk the granulocyte, lymphocyte, monocyte, DC, and basophil branches. Single-category labeling convention: most steps annotate only the positively-called population (e.g. `Live`, `Cells`, `Singlets1`) and leave the remainder unannotated, because the remainder is not a defined cell type. The `x_marker` / `y_marker` fields use raw fluorophore channel names (`Comp-XXX-A`); the channel→protein mapping is in `parquet/meta.json` (e.g. Comp-PE-A = CD86, Comp-BV421-A = CD14, Comp-APC-Cy7-A = L/D).",
+  "steps": [
+    {
+      "step": 1,
+      "parent": "ALL",
+      "x_marker": "Time",
+      "y_marker": "Comp-APC-A",
+      "annotation column name": "Step01_Time|CD1c",
+      "annotation categories": [
+        "Time_stable"
+      ]
+    },
+    {
+      "step": 2,
+      "parent": "Step01_Time|CD1c == Time_stable",
+      "x_marker": "FSC-A",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step02_FSC-A|SSC-A",
+      "annotation categories": [
+        "Cells"
+      ]
+    },
+    {
+      "step": 3,
+      "parent": "Step02_FSC-A|SSC-A == Cells",
+      "x_marker": "SSC-H",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step03_SSC-H|SSC-A",
+      "annotation categories": [
+        "Singlets1"
+      ]
+    },
+    {
+      "step": 4,
+      "parent": "Step03_SSC-H|SSC-A == Singlets1",
+      "x_marker": "SSC-W",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step04_SSC-W|SSC-A",
+      "annotation categories": [
+        "Singlets2"
+      ]
+    },
+    {
+      "step": 5,
+      "parent": "Step04_SSC-W|SSC-A == Singlets2",
+      "x_marker": "Comp-PE-A",
+      "y_marker": "Comp-APC-Cy7-A",
+      "annotation column name": "Step05_CD86|L_D",
+      "annotation categories": [
+        "Live"
+      ]
+    },
+    {
+      "step": 6,
+      "parent": "Step05_CD86|L_D == Live",
+      "x_marker": "Comp-BV421-A",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step06_CD14|SSC-A",
+      "annotation categories": [
+        "PMN",
+        "Non_PMN"
+      ]
+    },
+    {
+      "step": 7,
+      "parent": "Step06_CD14|SSC-A == PMN",
+      "x_marker": "Comp-PE-Cy7-A",
+      "y_marker": "FSC-A",
+      "annotation column name": "Step07_CD16|FSC-A",
+      "annotation categories": [
+        "Neutrophils",
+        "Eosinophils"
+      ]
+    },
+    {
+      "step": 8,
+      "parent": "Step06_CD14|SSC-A == Non_PMN",
+      "x_marker": "Comp-BV786-A",
+      "y_marker": "Comp-Alexa Fluor 700-A",
+      "annotation column name": "Step08_CD19|CD3",
+      "annotation categories": [
+        "B_Cells",
+        "T_Cells",
+        "Non_BT"
+      ]
+    },
+    {
+      "step": 9,
+      "parent": "Step08_CD19|CD3 == B_Cells",
+      "x_marker": "Comp-PE-A",
+      "y_marker": "Comp-Alexa Fluor 700-A",
+      "annotation column name": "Step09_CD86|CD3",
+      "annotation categories": [
+        "B_cells_CD86p"
+      ]
+    },
+    {
+      "step": 10,
+      "parent": "Step08_CD19|CD3 == Non_BT",
+      "x_marker": "Comp-PE-Cy7-A",
+      "y_marker": "Comp-BV421-A",
+      "annotation column name": "Step10_CD16|CD14",
+      "annotation categories": [
+        "Classical_monocytes",
+        "Intermediate_monocytes",
+        "Patrolling_monocytes",
+        "Non_monocytes"
+      ]
+    },
+    {
+      "step": 11,
+      "parent": "Step10_CD16|CD14 == Classical_monocytes",
+      "x_marker": "Comp-PE-A",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step11_CD86|SSC",
+      "annotation categories": [
+        "CM_CD86p"
+      ]
+    },
+    {
+      "step": 12,
+      "parent": "Step10_CD16|CD14 == Intermediate_monocytes",
+      "x_marker": "Comp-PE-A",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step12_CD86|SSC",
+      "annotation categories": [
+        "IM_CD86p"
+      ]
+    },
+    {
+      "step": 13,
+      "parent": "Step10_CD16|CD14 == Patrolling_monocytes",
+      "x_marker": "Comp-PE-A",
+      "y_marker": "FSC-A",
+      "annotation column name": "Step13_CD86|FSC",
+      "annotation categories": [
+        "PM_CD86p"
+      ]
+    },
+    {
+      "step": 14,
+      "parent": "Step10_CD16|CD14 == Non_monocytes",
+      "x_marker": "Comp-BV510-A",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step14_HLADR|SSC",
+      "annotation categories": [
+        "HLADRp"
+      ]
+    },
+    {
+      "step": 15,
+      "parent": "Step14_HLADR|SSC == HLADRp",
+      "x_marker": "Comp-PE-Cy7-A",
+      "y_marker": "Comp-BV421-A",
+      "annotation column name": "Step15_CD16|CD14",
+      "annotation categories": [
+        "HLADRp_CD16n"
+      ]
+    },
+    {
+      "step": 16,
+      "parent": "Step15_CD16|CD14 == HLADRp_CD16n",
+      "x_marker": "Comp-FITC-A",
+      "y_marker": "Comp-PerCP-Cy5-5-A",
+      "annotation column name": "Step16_CD303|CD123",
+      "annotation categories": [
+        "pDC",
+        "Non_pDC"
+      ]
+    },
+    {
+      "step": 17,
+      "parent": "Step16_CD303|CD123 == pDC",
+      "x_marker": "Comp-PE-A",
+      "y_marker": "FSC-A",
+      "annotation column name": "Step17_CD86|FSC",
+      "annotation categories": [
+        "pDC_CD86p"
+      ]
+    },
+    {
+      "step": 18,
+      "parent": "Step16_CD303|CD123 == Non_pDC",
+      "x_marker": "Comp-BV650-A",
+      "y_marker": "FSC-A",
+      "annotation column name": "Step18_CD11c|FSC",
+      "annotation categories": [
+        "mDC"
+      ]
+    },
+    {
+      "step": 19,
+      "parent": "Step18_CD11c|FSC == mDC",
+      "x_marker": "Comp-APC-A",
+      "y_marker": "FSC-A",
+      "annotation column name": "Step19_CD1c|FSC",
+      "annotation categories": [
+        "mDC1",
+        "mDC2"
+      ]
+    },
+    {
+      "step": 20,
+      "parent": "Step18_CD11c|FSC == mDC",
+      "x_marker": "Comp-PE-A",
+      "y_marker": "FSC-A",
+      "annotation column name": "Step20_CD86|FSC",
+      "annotation categories": [
+        "mDC_CD86p"
+      ]
+    },
+    {
+      "step": 21,
+      "parent": "Step19_CD1c|FSC == mDC1",
+      "x_marker": "Comp-PE-A",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step21_CD86|SSC",
+      "annotation categories": [
+        "mDC1_CD86p"
+      ]
+    },
+    {
+      "step": 22,
+      "parent": "Step19_CD1c|FSC == mDC2",
+      "x_marker": "Comp-PE-A",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step22_CD86|SSC",
+      "annotation categories": [
+        "mDC2_CD86p"
+      ]
+    },
+    {
+      "step": 23,
+      "parent": "Step08_CD19|CD3 == Non_BT",
+      "x_marker": "Comp-BV421-A",
+      "y_marker": "Comp-BV510-A",
+      "annotation column name": "Step23_CD14|HLADR",
+      "annotation categories": [
+        "HLADRn_CD14n"
+      ]
+    },
+    {
+      "step": 24,
+      "parent": "Step23_CD14|HLADR == HLADRn_CD14n",
+      "x_marker": "Comp-PE-Cy7-A",
+      "y_marker": "Comp-PerCP-Cy5-5-A",
+      "annotation column name": "Step24_CD16|CD123",
+      "annotation categories": [
+        "Basophils"
+      ]
+    }
+  ]
+}

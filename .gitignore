@@ -12,7 +12,10 @@ results/
 
 # Flat-pipeline derived outputs (regenerated from src/llm_gate_flat/ and src/flowsom_c2s/)
 results_flat/
-benchmark_flat/
+# Under benchmark_flat/: track the gating plans only. Per-sample derived files stay local.
+benchmark_flat/**/*
+!benchmark_flat/**/
+!benchmark_flat/*/gating_plan*.json
 
 # Under benchmark/: track metadata (notes.yaml, splits.json, panel_meta.yaml,
 # hard_*.yaml, gating_plan.json) and task.json; skip plots and derived per-step data

@@ -1,0 +1,82 @@
+{
+  "dataset": "Lyoplate_Tcell",
+  "instrument": "BD LSR II",
+  "notes": "Lyoplate T-cell panel from a multi-site standardization study. The parent of Step 1 is already pre-gated 'Live singlet lymphocytes' — Steps that would normally perform scatter-based lymphocyte gating, singlet discrimination, and viability-based dead-cell exclusion have been applied upstream and are omitted from this plan. `x_marker` / `y_marker` fields use protein marker names directly (parquet columns are marker-named; see `parquet/meta.json`).",
+  "steps": [
+    {
+      "step": 1,
+      "parent": "ALL",
+      "x_marker": "CD3",
+      "y_marker": "SSC-A",
+      "annotation column name": "Step01_CD3|SSC-A",
+      "annotation categories": [
+        "CD3pos"
+      ]
+    },
+    {
+      "step": 2,
+      "parent": "Step01_CD3|SSC-A == CD3pos",
+      "x_marker": "CD4",
+      "y_marker": "CD8",
+      "annotation column name": "Step02_CD4|CD8",
+      "annotation categories": [
+        "CD4",
+        "CD8",
+        "DNT",
+        "DPT"
+      ]
+    },
+    {
+      "step": 3,
+      "parent": "Step02_CD4|CD8 == CD4",
+      "x_marker": "CCR7",
+      "y_marker": "CD45RA",
+      "annotation column name": "Step03_CCR7|CD45RA",
+      "annotation categories": [
+        "CD4_Naive",
+        "CD4_Central_Memory",
+        "CD4_Effector_Memory",
+        "CD4_Effector"
+      ]
+    },
+    {
+      "step": 4,
+      "parent": "Step02_CD4|CD8 == CD4",
+      "x_marker": "CD38",
+      "y_marker": "HLADR",
+      "annotation column name": "Step04_CD38|HLADR",
+      "annotation categories": [
+        "CD4_Activated",
+        "CD4_38negDRpos",
+        "CD4_38posDRneg",
+        "CD4_38negDRneg"
+      ]
+    },
+    {
+      "step": 5,
+      "parent": "Step02_CD4|CD8 == CD8",
+      "x_marker": "CCR7",
+      "y_marker": "CD45RA",
+      "annotation column name": "Step05_CCR7|CD45RA",
+      "annotation categories": [
+        "CD8_Naive",
+        "CD8_Central_Memory",
+        "CD8_Effector_Memory",
+        "CD8_Effector"
+      ]
+    },
+    {
+      "step": 6,
+      "parent": "Step02_CD4|CD8 == CD8",
+      "x_marker": "CD38",
+      "y_marker": "HLADR",
+      "annotation column name": "Step06_CD38|HLADR",
+      "annotation categories": [
+        "CD8_Activated",
+        "CD8_38negDRpos",
+        "CD8_38posDRneg",
+        "CD8_38negDRneg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "dataset": "FR-FCM-Z74D_hc",
+  "panel": "T cell HC panel",
+  "notes": "6 HC panel samples from 2 healthy donors (A, B) x 3 panels (A, B, C). Parent population for Step 1 is pre-gated T cells (CD3+; enforced by the upstream 'T cells' gate in the source FCS workspace). Th1 sub-gating uses CD127 vs PD-1.",
+  "steps": [
+    {
+      "step": 1,
+      "parent": "ALL",
+      "x_marker": "CD4",
+      "y_marker": "CD8",
+      "annotation column name": "Step01_CD4|CD8",
+      "annotation categories": [
+        "CD4",
+        "CD8",
+        "CD4p_CD8p",
+        "CD4n_CD8n"
+      ]
+    },
+    {
+      "step": 2,
+      "parent": "Step01_CD4|CD8 == CD8",
+      "x_marker": "CCR7",
+      "y_marker": "CD45RA",
+      "annotation column name": "Step02_CCR7|CD45RA",
+      "annotation categories": [
+        "Naive_CD8",
+        "CM_CD8",
+        "EM_CD8",
+        "EMRA_CD8"
+      ]
+    },
+    {
+      "step": 3,
+      "parent": "Step01_CD4|CD8 == CD4",
+      "x_marker": "Foxp3",
+      "y_marker": "CD127",
+      "annotation column name": "Step03_Foxp3|CD127",
+      "annotation categories": [
+        "tot_Treg",
+        "non_Treg"
+      ]
+    },
+    {
+      "step": 4,
+      "parent": "Step03_Foxp3|CD127 == non_Treg",
+      "x_marker": "CCR7",
+      "y_marker": "CD45RA",
+      "annotation column name": "Step04_CCR7|CD45RA",
+      "annotation categories": [
+        "Naive_CD4",
+        "CM_CD4",
+        "EM_CD4",
+        "EMRA_CD4"
+      ]
+    },
+    {
+      "step": 5,
+      "parent": "Step04_CCR7|CD45RA in CM_CD4,EM_CD4,EMRA_CD4",
+      "x_marker": "CXCR5",
+      "y_marker": "PD-1",
+      "annotation column name": "Step05_CXCR5|PD1",
+      "annotation categories": [
+        "Tfh",
+        "Tfh_hi_PD1",
+        "non_Tfh"
+      ]
+    },
+    {
+      "step": 6,
+      "parent": "Step05_CXCR5|PD1 == non_Tfh",
+      "x_marker": "CXCR3",
+      "y_marker": "CCR6",
+      "annotation column name": "Step06_CXCR3|CCR6",
+      "annotation categories": [
+        "Th1",
+        "Th17_22",
+        "non_17_22_1"
+      ]
+    },
+    {
+      "step": 7,
+      "parent": "Step06_CXCR3|CCR6 == Th17_22",
+      "x_marker": "CCR10",
+      "y_marker": "CCR4",
+      "annotation column name": "Step07_CCR10|CCR4",
+      "annotation categories": [
+        "Th17",
+        "Th22"
+      ]
+    },
+    {
+      "step": 8,
+      "parent": "Step06_CXCR3|CCR6 == non_17_22_1",
+      "x_marker": "CCR4",
+      "y_marker": "CD8",
+      "annotation column name": "Step08_CCR4|CD8",
+      "annotation categories": [
+        "Th2"
+      ]
+    },
+    {
+      "step": 9,
+      "parent": "Step06_CXCR3|CCR6 == Th1",
+      "x_marker": "CD127",
+      "y_marker": "PD-1",
+      "annotation column name": "Step09_CD127|PD1",
+      "annotation categories": [
+        "Th1_CD127p_PD1p",
+        "Th1_CD127p_PD1n",
+        "Th1_CD127n_PD1p",
+        "Th1_CD127n_PD1n"
+      ]
+    },
+    {
+      "step": 10,
+      "parent": "Step03_Foxp3|CD127 == tot_Treg",
+      "x_marker": "Helios",
+      "y_marker": "Foxp3",
+      "annotation column name": "Step10_Helios|Foxp3",
+      "annotation categories": [
+        "Treg_Heliosp",
+        "Treg_Heliosn"
+      ]
+    },
+    {
+      "step": 11,
+      "parent": "Step03_Foxp3|CD127 == tot_Treg",
+      "x_marker": "CCR7",
+      "y_marker": "CD45RA",
+      "annotation column name": "Step11_CCR7|CD45RA",
+      "annotation categories": [
+        "Memory_Treg",
+        "Naive_Treg"
+      ]
+    },
+    {
+      "step": 12,
+      "parent": "Step03_Foxp3|CD127 == tot_Treg",
+      "x_marker": "CCR4",
+      "y_marker": "CD69",
+      "annotation column name": "Step12_CCR4|CD69",
+      "annotation categories": [
+        "Treg_CCR4p_CD69p",
+        "Treg_CCR4p_CD69n",
+        "Treg_CCR4n_CD69p",
+        "Treg_CCR4n_CD69n"
+      ]
+    }
+  ]
+}
