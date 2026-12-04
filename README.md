@@ -35,7 +35,6 @@ For the installation-tested Linux/Python 3.12.3 environments, use the [hash-pinn
 | LLM-C2S | `src/llm_flowsom/`, `src/llm/` | Cluster the current parent population and label clusters from cell sentences or density grids |
 | VLM-Gate | `src/vlm_gate/` | Annotate from scatter, contour, or density images |
 | Agent-Gate | `src/agent_gate/` | Inspect a rendered gate overlay and optionally revise it |
-| UNITO and cyMAE | `src/baselines/` | Fit per cohort on train and validation labels, then score on test |
 | Deterministic rule controls | `src/baselines/flowdensity/`, `src/baselines/flowdensity_rule/`, `src/baselines/rect_oracle/` | GT-informed region-to-label controls reported separately from zero-shot models |
 
 The main per-step metrics are macro-F1, balanced accuracy, and convex-hull IoU. The evaluator treats `Unassigned` as a category and retains failed or unparsed steps in the denominator according to the method's output rule. The aggregate reported in the paper first averages over test steps within each cohort, then equally over 11 cohorts. The visual comparisons use matched valid rectangles for gate-area summaries.

@@ -184,12 +184,6 @@ Not required for the core pipeline.
 python -m src.llm.postprocess.anchor_metric \
     --eval_path results/gpt-5.4_hvp10/Acute2020/pred.json
 
-# Cluster GT-vs-Pred plot per sample (all steps stacked as rows × 3 cols)
-python -m src.llm.plot.anchor_pred_vs_gt \
-    --eval_path results/gpt-5.4_hvp10/Acute2020/pred.json \
-    --dataset Acute2020 \
-    --benchmark benchmark/ --data-dir data/ \
-    --output_dir results/gpt-5.4_hvp10/Acute2020
 ```
 
 ## Setting 2 (In-Panel Hard)

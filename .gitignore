@@ -10,10 +10,6 @@ results/
 /jobs/
 /docs/
 
-# Under case_study/: track source code only, skip plots/ and per-method predictions
-case_study/*
-!case_study/*.py
-
 # Flat-pipeline derived outputs (regenerated from src/llm_gate_flat/ and src/flowsom_c2s/)
 results_flat/
 benchmark_flat/

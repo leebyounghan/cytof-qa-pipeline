@@ -25,10 +25,7 @@ fcsparser>=0.2.8
 # which fails to build from source on common macOS x86_64 + Python 3.11 setups.
 minisom>=2.3
 
-# ── Trained baseline (cyMAE) ─────────────────────────────────────────────────
-torch>=2.1
-
-# ── VLM-Gate / Agent-Gate image handling and case-study figures ───────────────
+# ── VLM-Gate / Agent-Gate image handling ──────────────────────────────────────
 Pillow>=10.0
 
 # ── Serving open-weight backbones (install separately, GPU box) ───────────────
